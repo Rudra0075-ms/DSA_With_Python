@@ -3,14 +3,15 @@
 # Time Complexity: O(n) average
 # Space Complexity: O(n)
 
-def containsDuplicate(n):
+class Solution:
+    def containsDuplicate(self, nums):
+        seen = set()
 
-    unique_num = set(n)
+        for num in nums:
+            if num in seen:
+                return True
 
-    return len(unique_num) != len(n)
+            seen.add(num)
 
-n = [1,2,3,1]    
+        return False
 
-res = containsDuplicate(n)
-
-print(res)
